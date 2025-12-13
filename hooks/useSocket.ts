@@ -60,7 +60,7 @@ export function useSocket() {
   );
 
   const onNewMessage = useCallback(
-    (callback: (message: any) => void) => {
+    (callback: (message: any) => void): (() => void) => {
       socketRef.current?.on('new_message', callback);
       return () => socketRef.current?.off('new_message', callback);
     },
@@ -68,7 +68,7 @@ export function useSocket() {
   );
 
   const onUserTyping = useCallback(
-    (callback: (data: { userId: string; username: string }) => void) => {
+    (callback: (data: { userId: string; username: string }) => void): (() => void) => {
       socketRef.current?.on('user_typing', callback);
       return () => socketRef.current?.off('user_typing', callback);
     },
@@ -76,7 +76,7 @@ export function useSocket() {
   );
 
   const onUserStopTyping = useCallback(
-    (callback: (data: { userId: string }) => void) => {
+    (callback: (data: { userId: string }) => void): (() => void) => {
       socketRef.current?.on('user_stop_typing', callback);
       return () => socketRef.current?.off('user_stop_typing', callback);
     },
