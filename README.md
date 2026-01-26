@@ -1,10 +1,22 @@
 # Secret Messenger
 
-A secure, real-time 1-on-1 messaging application built with modern web technologies. There is nothing to download or install on mobile devices and therefore there are no notifications, there is no need to have to know the phonenumber because the chats are desgined to be only with usernames not with phone number or even with emails. 
+Secret Messenger is a secure, real-time, web-based 1-on-1 messaging application focused on privacy and simplicity.
 
-Upcoming functionalities:
+It does not rely on phone numbers, device installations, or push notifications.  
+Users discover and communicate with each other exclusively through usernames, making conversations discreet and platform-independent.
+
+
+## Key Design Decisions
+
+- **Username-based discovery** instead of phone numbers to preserve privacy
+- **Web-only architecture** to avoid device-level tracking and notifications
+- **Separation of frontend and backend** for scalability and portability
+- **Externalized media storage** to keep the database lean
+- **WebSockets for real-time messaging** instead of polling
+
+**Upcoming functionalities:**
 - Group chats
-- Files Sharing
+- File Sharing
 - Dark Mode
 - Themes 
 - Auto deleting functionalites.
@@ -70,6 +82,18 @@ Upcoming functionalities:
 - npm or yarn
 - PostgreSQL 12+
 - Docker (optional)
+
+## Current Deployment
+
+The application is currently deployed on Render for reliability and simplicity.
+
+- Backend: Render (Node.js service)
+- Database: Managed PostgreSQL
+- Media storage: S3-compatible object storage
+- Frontend: Web-hosted Next.js application
+
+The architecture is cloud-agnostic and can be deployed on AWS, Azure, or similar platforms with minimal changes.
+
 
 ## Setup
 
